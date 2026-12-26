@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: 'Lucchesi–Younger Theorem in Lean 4'
+  description: 'Unconditional Lean 4.36.0 formalization (created by Gemini Neon) of
+    WoodallConjecture.woodall_conjecture.variants.lucchesi_younger from
+    google-deepmind/formal-conjectures: if every dijoin of a finite digraph has at least k
+    arcs, then there are k directed cuts with pairwise disjoint arc sets. Proved via
+    Lovász''s (1976) elementary uncrossing, laminar 2-coloring, and arc-contraction induction.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C70
+sources:
+- title: 'A minimax theorem for directed graphs'
+  type: paper
+  authors:
+  - Cláudio L. Lucchesi
+  - Daniel H. Younger
+  location: J. London Math. Soc. (2) 17 (1978), 369–374
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Original statement and proof of the Lucchesi–Younger minimax theorem for directed cuts and dijoins.
+- title: 'On two minimax theorems in graph'
+  type: paper
+  authors:
+  - László Lovász
+  location: J. Combin. Theory Ser. B 21 (1976), 96–103
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Elementary uncrossing and 2-coloring proof formalized in Solution.lean.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Other/WoodallConjecture.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/WoodallConjecture.lean
+  type: other
+  relationship: adapts
+  note: Source of the target statement and definitions.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/WoodallConjecture.lean
+  relationship: adapts
+  note: Source of IsDicutShore, outArcs, IsDijoin, and woodall_conjecture.variants.lucchesi_younger.
+status:
+  scope: 'Unconditional Lean 4.36.0 formalization of WoodallConjecture.woodall_conjecture.variants.lucchesi_younger
+    (created by Gemini Neon), proving the Lucchesi–Younger theorem via Lovász''s (1976) proof.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Gemini Neon
+  notes: 'Recompiled Challenge and Solution with Lean 4.36.0 (0 errors, 0 warnings, 0 sorry in Solution).
+    Verified #print axioms (strictly propext, Classical.choice, Quot.sound) and 0-diff pp.all parity
+    between Challenge and Solution.'
+alignment:
+  namespace: WoodallConjecture
+  statements:
+  - name: woodall_conjecture.variants.lucchesi_younger
+    status: exact
+    note: Exact signature and definitions matching FormalConjectures/Other/WoodallConjecture.lean (verified with pp.all 0 diff).
